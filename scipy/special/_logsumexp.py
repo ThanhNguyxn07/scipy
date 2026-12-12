@@ -135,9 +135,9 @@ def logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False):
         sgn = xp.where(out_finite, sgn, sgn_inf) if return_sign else sgn
     else:
         shape = np.asarray(a.shape)  # NumPy is convenient for shape manipulation
-        shape[axis] = 1
+        shape[np.asarray(axis)] = 1
         out = xp.full(tuple(shape), -xp.inf, dtype=a.dtype, device=xp_device(a))
-        sgn = xp.sign(out)
+        sgn = xp.zeros_like(out)  # each sum is empty
 
     if xp.isdtype(out.dtype, 'complex floating'):
         if return_sign:

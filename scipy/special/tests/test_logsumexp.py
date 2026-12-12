@@ -327,6 +327,15 @@ class TestLogSumExp:
         assert xp.isinf(val)
         xp_assert_equal(sign, xp.asarray(sign_ref))
 
+    def test_gh27140_empty_reductions(self, xp):
+        # gh-27140 reported a sign of -1 for empty sums and an error for a tuple `axis`
+        val, sign = logsumexp(xp.empty((2, 0)), axis=1, return_sign=True)
+        xp_assert_equal(val, xp.asarray([-xp.inf, -xp.inf]))
+        xp_assert_equal(sign, xp.asarray([0., 0.]))
+
+        val = logsumexp(xp.empty((2, 0, 3)), axis=(1, 2))
+        xp_assert_equal(val, xp.asarray([-xp.inf, -xp.inf]))
+
 
 @make_xp_test_case(softmax)
 class TestSoftmax:
