@@ -3167,8 +3167,8 @@ class TestFactorialFunctions:
 
     @pytest.mark.parametrize("extend", ["zero", "complex"])
     @pytest.mark.parametrize("exact", [True, False])
-    @pytest.mark.parametrize("n", [1, 1.1, 2 + 2j, np.nan, np.nan + np.nan*1j, None],
-                             ids=["1", "1.1", "2+2j", "NaN", "NaN+i*NaN", "None"])
+    @pytest.mark.parametrize("n", [0, 1, 1.1, 2 + 2j, np.nan, np.nan + np.nan*1j, None],
+                             ids=["0", "1", "1.1", "2+2j", "NaN", "NaN+i*NaN", "None"])
     def test_factorial2_scalar_corner_cases(self, n, exact, extend):
         kw = {"exact": exact, "extend": extend}
         if extend == "complex" and exact:
@@ -3313,8 +3313,8 @@ class TestFactorialFunctions:
     @pytest.mark.parametrize("extend", ["zero", "complex"])
     @pytest.mark.parametrize("exact", [True, False])
     @pytest.mark.parametrize("k", range(1, 5))
-    @pytest.mark.parametrize("n", [1, 1.1, 2 + 2j, np.nan, np.nan + np.nan*1j, None],
-                             ids=["1", "1.1", "2+2j", "NaN", "NaN+i*NaN", "None"])
+    @pytest.mark.parametrize("n", [0, 1, 1.1, 2 + 2j, np.nan, np.nan + np.nan*1j, None],
+                             ids=["0", "1", "1.1", "2+2j", "NaN", "NaN+i*NaN", "None"])
     def test_factorialk_scalar_corner_cases(self, n, k, exact, extend):
         kw = {"k": k, "exact": exact, "extend": extend}
         if extend == "complex" and exact:

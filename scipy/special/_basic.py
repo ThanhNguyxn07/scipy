@@ -3363,7 +3363,7 @@ def _factorialx_wrapper(fname, n, k, exact, extend):
             return np.complex128("nan+nanj") if complexify else np.float64("nan")
         elif extend == "zero" and n < 0:
             return 0 if exact else np.float64(0)
-        elif n in {0, 1}:
+        elif n == 1 or (n == 0 and extend == "zero"):
             return 1 if exact else np.float64(1)
         elif exact and _is_subdtype(type(n), "i"):
             # calculate with integers; cast away other int types (like unsigned)
